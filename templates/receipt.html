@@ -1,0 +1,20 @@
+{% extends 'base.html' %}
+{% block title %}Order BN-{{ order.pk }} | BookNest{% endblock %}
+{% block content %}
+<section class="shop">
+    <a href="{% url 'orders' %}">← My orders</a>
+    <h1>{% if order.status == 'Placed' %}Order confirmed{% else %}Order {{ order.status|lower }}{% endif %}</h1>
+    <p>BN-{{ order.pk }} · {{ order.created|date:"d M Y" }} · Cash on Delivery</p>
+    {% for item in order.items.all %}
+    <div class="line"><article>{{ item.title }}</article>{{ item.quantity }} × ₹{{ item.price }} <strong>₹{{ item.subtotal }}</strong></div>
+    {% endfor %}
+    <h2>Total · ₹{{ order.total }}</h2>
+    <p><a href="{% url 'invoice' order.pk %}">Download invoice (PDF) ↓</a></p>
+    <div class="summary">
+        <small>DELIVERY ADDRESS</small>
+        <p>{{ order.name }} · {{ order.phone }}</p>
+        {{ order.address|linebreaksbr }}, {{ order.city }}, {{ order.state }} – {{ order.pin }}
+    </div>
+    <p><a href="{% url 'home' %}#books">Continue shopping →</a></p>
+</section>
+{% endblock %}

@@ -1,0 +1,27 @@
+{% extends 'base.html' %}
+{% block title %}Checkout | BookNest{% endblock %}
+{% block content %}
+<section class="shop">
+    <a href="{% url 'cart' %}">← Review bag</a>
+    <h1>Checkout</h1>
+    <div class="checkout-grid">
+        <form method="post" class="delivery">
+            {% csrf_token %}
+            <input type="hidden" name="token" value="{{ token }}">
+            <h2>Delivery address</h2>
+            {{ form.as_p }}
+            <button class="buy">Place order · ₹{{ total }}</button>
+        </form>
+        <aside class="summary">
+            <small>ORDER SUMMARY</small>
+            {% for row in rows %}
+            <div class="line"><article>{{ row.book.title }} × {{ row.qty }}</article>₹{{ row.subtotal }}</div>
+            {% endfor %}
+            <p>Delivery included</p>
+            <h2>₹{{ total }}</h2>
+            <strong>Cash on Delivery</strong>
+            <p>Pay when your books arrive.</p>
+        </aside>
+    </div>
+</section>
+{% endblock %}

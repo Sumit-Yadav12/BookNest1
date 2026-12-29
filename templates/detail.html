@@ -1,0 +1,19 @@
+{% extends 'base.html' %}
+{% block title %}{{ book.title }} | BookNest{% endblock %}
+{% block content %}
+<section class="shop">
+    <a href="{% url 'home' %}#books">← All books</a>
+    <div class="product">
+        {% if book.images %}<img src="{{ book.images.url }}" alt="{{ book.title }}">{% else %}{% include "cover.html" %}{% endif %}
+        <article>
+            <small>{{ book.category|default:'BookNest' }} {% if book.is_bestseller %} · BEST SELLER{% endif %}</small>
+            <h1>{{ book.title }}</h1>
+            <p>By {{ book.author }}</p>
+            <h2>₹{{ book.price }}</h2>
+            {{ book.description|linebreaks }}
+            <strong>{% if book.stock %}{{ book.stock }} available{% else %}Out of stock{% endif %}</strong>
+            {% include 'add.html' %}
+        </article>
+    </div>
+</section>
+{% endblock %}

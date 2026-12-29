@@ -1,0 +1,14 @@
+{% extends 'base.html' %}
+{% block title %}My account | BookNest{% endblock %}
+{% block content %}
+<section class="shop">
+    <div class="summary">
+        <small>READER ACCOUNT · MEMBER SINCE {{ user.date_joined|date:"M Y" }}</small>
+        <h1>Welcome, {{ user.username }}</h1>
+        <p>{{ user.email }}</p>
+        <div class="shortcuts"><a href="{% url 'wishlist' %}">Wishlist</a><a href="{% url 'cart' %}">Shopping bag · {{ cart_count }}</a><a href="{% url 'orders' %}">My orders · {{ user.order_set.count }}</a><a href="{% url 'contact' %}">Get help →</a></div>
+    </div>
+    <h2>Recent orders</h2>
+    {% include 'history.html' %}
+</section>
+{% endblock %}

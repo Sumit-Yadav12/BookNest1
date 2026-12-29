@@ -1,0 +1,27 @@
+{% extends 'base.html' %}
+{% block title %}Shopping bag | BookNest{% endblock %}
+{% block content %}
+<section class="shop">
+    <a href="{% url 'home' %}#books">← Continue shopping</a>
+    <h1>Your shopping bag</h1>
+    {% for message in messages %}<p role="alert" class="{{ message.tags }}">{{ message }}</p>{% endfor %}
+    {% for row in rows %}
+    <div class="line">
+        {% if row.book.images %}<img width="65" src="{{ row.book.images.url }}" alt="">{% endif %}
+        <article>
+            <a href="{% url 'detail' row.book.pk %}">{{ row.book.title }}</a>
+            <p>₹{{ row.book.price }} × {{ row.qty }}</p>
+            {% if row.qty > row.book.stock %}<strong>Only {{ row.book.stock }} available. Update or remove.</strong>{% endif %}
+        </article>
+        <form method="post" class="purchase" action="{% url 'change_cart' row.book.pk %}">
+            {% csrf_token %}
+            <input aria-label="Quantity" type="number" name="qty" value="{{ row.qty }}" min="1" max="{{ row.book.stock }}" required>
+            <button class="buy" name="action" value="update">Update</button>
+            <button class="remove" name="action" value="remove" formnovalidate>Remove</button>
+        </form>
+        <strong>₹{{ row.subtotal }}</strong>
+    </div>
+    {% empty %}<p>Your bag is empty. Explore the collection to add your first book.</p>{% endfor %}
+    {% if rows %}<h2>Subtotal · ₹{{ total }}</h2><a class="buy proceed" href="{% url 'checkout' %}">Proceed to checkout →</a>{% endif %}
+</section>
+{% endblock %}

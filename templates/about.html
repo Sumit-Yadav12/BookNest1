@@ -1,0 +1,17 @@
+{% extends 'base.html' %}
+{% block title %}About us | BookNest{% endblock %}
+{% block content %}
+<section class="shop">
+    <div class="summary">
+        <small>ABOUT BOOKNEST</small>
+        <h1>A bookshop for curious readers.</h1>
+        <p>Looking for a particular author? Search by name. In the mood for something different? Choose a genre or explore the books our store manager has marked as best sellers.</p>
+        <a href="{% url 'home' %}#books">Explore the collection →</a>
+    </div>
+    <h2>How the shop works</h2>
+    <p>Build a bag as a guest, then sign in to place a Cash on Delivery order. Your account keeps your receipts and the latest order status.</p>
+    <h2>About this project</h2>
+    <p>BookNest is a full-stack course demonstration built with Django. Orders stay on this computer. No payments or shipments are processed.</p>
+    <a href="{% url 'contact' %}">Contact us →</a>
+</section>
+{% endblock %}

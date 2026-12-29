@@ -1,0 +1,11 @@
+For BookNest Day 2 with the previous UI update already installed
+1. Stop runserver and copy your whole working project to a backup folder.
+2. Extract the update separately. Merge its contents into the folder containing manage.py. Replace matching files only. Do not delete folders. If you changed source files manually, compare them with the backup. The update does not contain db.sqlite3, media or settings.
+3. Activate your existing virtual environment and run
+   python -m pip install -r requirements.txt
+   python manage.py migrate
+   python manage.py check
+   python manage.py runserver
+4. Refresh with Ctrl+F5. Use the heart icon for saved books. Download invoices from My orders > order number.
+Optional: python manage.py add_classics adds up to nine sample titles. No need to seed existing data.
+If this is a fresh installation use the full project ZIP instead.

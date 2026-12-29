@@ -1,0 +1,44 @@
+.book-list{grid-template-columns:repeat(auto-fill,minmax(min(260px,100%),1fr))}
+.book-card{display:flex;flex-direction:column;overflow-wrap:anywhere;background:#faf8f2}
+.book-card .purchase{margin-top:auto;padding-top:12px}
+.book-card .buy{flex:1}
+.filters{background:#f6f5ef;padding:18px;border-radius:14px}
+.end{background:#171717;color:white;padding:48px 8% 24px;display:grid;grid-template-columns:2fr repeat(3,1fr);gap:30px}
+.end strong{font: bold 32px Georgia,serif}
+.end a,.end p{display:block;color:#e0e9df;text-decoration:none;margin-top:12px;font-size:14px}
+.end a:hover{text-decoration:underline}
+.end small{grid-column:1/-1;border-top:1px solid #ffffff40;padding-top:20px;color:#dfebde}
+.shortcuts{display:flex;flex-wrap:wrap;gap:12px}
+.shortcuts a{background:white;padding:14px;border-radius:9px;text-decoration:none}
+.nav-actions .login-button{max-width:135px;overflow:hidden;white-space:nowrap;text-overflow:ellipsis}
+.navbar,.hero-benefits,.hero-actions{flex-wrap:wrap}
+@media(max-width:1050px){
+.navbar{height:auto;justify-content:space-between;gap:14px}
+.nav-menu{order:3;width:100%;justify-content:center;gap:22px}
+}
+@media(max-width:680px){
+.site-header{position:static}
+.navbar{justify-content:center;padding:14px 8px}
+.nav-menu,.nav-actions{justify-content:center;gap:10px;flex-wrap:wrap}
+.nav-link{font-size:13px}
+.nav-divider,.chevron{display:none}
+.nav-actions .login-button,.signup-button{padding:10px;font-size:13px;max-width:100px}
+.end{grid-template-columns:1fr 1fr;gap:24px;padding:32px 6%}
+.end strong{font-size:24px}
+.luxury-hero{padding:36px 5% 12px;gap:12px}
+.hero-benefits{font-size:12px}
+.hero-actions a{padding:13px;font-size:14px}
+.shop{margin:30px auto}
+.product,.checkout-grid,.delivery,.line,.line article{min-width:0}
+.filters input,.filters select,.delivery input{font-size:16px}
+}
+
+.heart{font:28px Georgia;color:#111;text-decoration:none}
+.save{position:relative;display:block;margin-top:12px;color:#333;font-size:14px}
+.save button,.show-pass{border:0;background:none;color:#333;cursor:pointer;text-decoration:underline;padding:6px 0}
+.shop .success[role=alert]{background:#f8f5ee;padding:14px;color:#111;border-left:3px solid #111}
+.show-pass{display:block;margin-left:auto}
+.edition{display:flex;flex-direction:column;align-items:center;justify-content:space-between;text-align:center;width:156px;height:224px;background:#222;color:#f8f5ee;padding:18px 10px;box-shadow:4px 5px 9px #0002;border-left:5px double #aaa;overflow:hidden}
+.edition em{font:italic 21px Georgia;overflow-wrap:anywhere;overflow:hidden}
+.edition small{font:11px Georgia;letter-spacing:1px}
+.book-card:nth-child(even) .edition{background:#f5ebd4;color:#161616}

@@ -1,0 +1,175 @@
+
+{% extends 'base.html' %}
+{% load static %}
+
+{% block title %}
+Home | BookNest
+{% endblock %}
+
+{% block content %}
+
+<!-- PREMIUM HERO SECTION -->
+
+<section class="luxury-hero">
+
+    <div class="hero-left">
+
+        <span class="eyebrow">✦ THE WORLD OF BOOKS</span>
+
+        <h1>
+            Every Book
+            <span>Opens a New</span>
+            World.
+        </h1>
+
+        <p>
+            Discover stories that inspire, ideas that transform
+            and books that stay with you forever.
+        </p>
+
+        <div class="hero-actions">
+            <a href="#books" class="primary-btn">
+                Explore Collection <span>→</span>
+            </a>
+
+            <a href="?best=1#books" class="secondary-btn">
+                Best Sellers
+            </a>
+        </div>
+
+        <div class="hero-benefits">
+            <div>
+                <strong>✦</strong>
+                <span>Browse by genre</span>
+            </div>
+
+            <div>
+                <strong>✧</strong>
+                <span>Cash on delivery</span>
+            </div>
+
+            <div>
+                <strong>♡</strong>
+                <span>Order history</span>
+            </div>
+        </div>
+
+    </div>
+
+    <div class="hero-right">
+
+        <div class="hero-glow"></div>
+
+        <div class="floating-book book-left">
+            <img
+                src="/media/books/agentic.jpg" alt="Agentic Design Patterns">
+        </div>
+
+        <div class="floating-book book-center">
+            <img
+                src="/media/books/letting_go.jpg" alt="Letting Go">
+        </div>
+
+        <div class="floating-book book-right">
+            <img
+                src="/media/books/unscripted.jpg" alt="Unscripted">
+        </div>
+
+        <div class="hero-caption">
+            <span>BOOKNEST COLLECTION</span>
+            <strong>Stories Worth Discovering</strong>
+        </div>
+
+    </div>
+
+</section>
+
+
+<!-- BOOK COLLECTION -->
+
+<section class="books-section" id="books">
+
+    <div class="section-heading">
+        <span>DISCOVER YOUR NEXT READ</span>
+        <h2>{% if best %}Best Sellers{% else %}Explore Our Collection{% endif %}</h2>
+        <p>Handpicked books for curious minds.</p>
+    </div>
+
+    <form class="filters" action="#books">
+        <input type="search" id="search" name="q" value="{{ q }}" placeholder="Title or author" aria-label="Title or author">
+        <select name="genre" id="genres" aria-label="Genre">
+            <option value="">All genres</option>
+            {% for g in genres %}<option {% if genre == g.name %}selected{% endif %}>{{ g.name }}</option>{% endfor %}
+        </select>
+        <select name="author" id="authors" aria-label="Author">
+            <option value="">All authors</option>
+            {% for a in authors %}<option {% if author == a %}selected{% endif %}>{{ a }}</option>{% endfor %}
+        </select>
+        <label><input type="checkbox" name="best" value="1" {% if best %}checked{% endif %}> Best sellers</label>
+        <button class="buy">Search</button>
+        <a href="{% url 'home' %}#books">Reset</a>
+    </form>
+    <div class="book-list">
+
+        {% for book in books %}
+
+        
+
+        <div class="book-card">
+
+            <!-- BOOK IMAGE -->
+
+            <div class="book-image">
+
+                {% if book.images %}
+                    <img
+                        src="{{ book.images.url }}"
+                        alt="{{ book.title }}">
+                {% else %}
+                    {% include "cover.html" %}
+                {% endif %}
+
+            </div>
+
+            <!-- BOOK DETAILS -->
+
+            <span class="book-label">{% if book.is_bestseller %}BEST SELLER · {% endif %}{{ book.category|default:'BOOKNEST PICK' }}</span>
+
+            <h3><a class="open-book" href="{% url 'detail' book.pk %}">{{ book.title }}</a></h3>
+
+            <p class="book-author">
+                By {{ book.author }}
+            </p>
+
+            <strong class="book-price">
+                ₹{{ book.price }}
+            </strong>
+
+            <p class="book-description">
+                {{ book.description|truncatewords:16 }}
+            </p>
+
+            <p class="book-stock">
+                {% if book.stock > 0 %}
+                    Available: {{ book.stock }}
+                {% else %}
+                    Currently Out of Stock
+                {% endif %}
+            </p>
+
+            {% include 'add.html' %}
+        </div>
+
+        {% empty %}
+
+        <p class="empty-books">
+            No books found. Try another search or reset the filters.
+        </p>
+
+        {% endfor %}
+
+    </div>
+
+</section>
+
+{% endblock %}

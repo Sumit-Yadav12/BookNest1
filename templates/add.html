@@ -1,0 +1,16 @@
+{% if book.stock %}
+<form method="post" action="{% url 'change_cart' book.pk %}" class="purchase">
+    {% csrf_token %}
+    <input aria-label="Quantity" type="number" name="qty" min="1" max="{{ book.stock }}" value="1" required>
+    <button class="buy" name="action" value="add">Add to Cart</button>
+</form>
+{% endif %}
+{% if not in_wishlist %}
+{% if user.is_authenticated %}
+<form class="save" method="post" action="{% url 'save_book' book.pk %}">
+    {% csrf_token %}<button>♡ Save to wishlist</button>
+</form>
+{% else %}
+<a class="save" href="{% url 'login' %}?next={% url 'detail' book.pk %}">Sign in to save</a>
+{% endif %}
+{% endif %}

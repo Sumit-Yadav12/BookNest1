@@ -1,0 +1,19 @@
+{% extends 'base.html' %}
+{% block title %}Contact us | BookNest{% endblock %}
+{% block content %}
+<section class="shop checkout-grid">
+    <div class="summary">
+        <small>CONTACT US</small>
+        <h1>How can we help?</h1>
+        <p>For a book enquiry, include the title. For an order question, include the BN number from your receipt.</p>
+        <p>This demo saves messages locally. Use sample details only. No email will be sent.</p>
+        <a href="{% url 'orders' %}">Find an order →</a>
+    </div>
+    <form class="delivery" method="post">
+        {% for message in messages %}<p role="status">{{ message }}</p>{% endfor %}
+        {% csrf_token %}
+        {{ form.as_p }}
+        <button class="buy">Save message</button>
+    </form>
+</section>
+{% endblock %}

@@ -1,0 +1,9 @@
+{% extends 'base.html' %}
+{% block title %}My orders | BookNest{% endblock %}
+{% block content %}
+<section class="shop">
+    <a href="{% url 'account' %}">← My account</a>
+    <h1>My orders</h1>
+    {% include 'history.html' %}
+</section>
+{% endblock %}

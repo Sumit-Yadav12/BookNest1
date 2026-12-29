@@ -1,0 +1,34 @@
+
+# Virtual environment
+venv/
+env/
+
+# Python cache
+__pycache__/
+*.py[cod]
+
+# Database
+db.sqlite3
+
+# Environment variables
+.env
+
+# Django generated files
+staticfiles/
+
+# Editor settings
+.vscode/
+
+# Additional ignored files
+db.sqlite33
+.venv/
+.env.*
+!.env.example
+media/
+demo_inbox/
+
+# Project documentation files
+Report.html
+SUBMISSION.md
+VIVA.md
+README.md

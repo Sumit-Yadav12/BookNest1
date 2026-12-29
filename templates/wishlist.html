@@ -1,0 +1,20 @@
+{% extends 'base.html' %}
+{% block title %}Wishlist | BookNest{% endblock %}
+{% block content %}
+<section class="shop">
+    <a href="{% url 'home' %}#books">← Browse books</a>
+    <h1>My wishlist</h1>
+    {% for item in items %}
+    <div class="line">
+        {% if item.book.images %}<img width="72" src="{{ item.book.images.url }}" alt="">{% endif %}
+        <article><a href="{% url 'detail' item.book.pk %}">{{ item.book.title }}</a>
+        <p>{{ item.book.author }} · ₹{{ item.book.price }}</p>
+        {% if not item.book.stock %}Out of stock{% endif %}</article>
+        {% include 'add.html' with book=item.book in_wishlist=True %}
+        <form method="post" action="{% url 'save_book' item.book.pk %}">
+            {% csrf_token %}<button class="remove" name="remove" value="1">Remove</button>
+        </form>
+    </div>
+    {% empty %}<p>Save a book from the collection to find it here later.</p>{% endfor %}
+</section>
+{% endblock %}

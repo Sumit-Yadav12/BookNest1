@@ -1,0 +1,9 @@
+{% for order in orders %}
+<div class="line">
+    <article><a href="{% url 'receipt' order.pk %}">Order BN-{{ order.pk }} →</a>
+    <p>{{ order.created|date:"d M Y" }}</p></article>
+    <span>{{ order.status }}</span><strong>₹{{ order.total }}</strong>
+</div>
+{% empty %}
+<p>No orders yet. <a href="{% url 'home' %}#books">Browse books</a></p>
+{% endfor %}
